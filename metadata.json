@@ -1,0 +1,6 @@
+{
+  "name": "Yunus Aydın | Portfolyo & CV",
+  "description": "Yunus Aydın kişisel portfolyo web sitesi. 3D animasyon, video kurgu, CGI/VFX, 3D modelleme ve grafik tasarım projeleri.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
