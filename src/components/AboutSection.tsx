@@ -93,8 +93,8 @@ export default function AboutSection({ currentLang, onOpenCvModal }: AboutSectio
                 </p>
                 <p>
                   {currentLang === 'tr'
-                    ? 'Yıllara dayanan pratik prodüksiyon tecrübemle hem 35\'ten fazla markanın ve ajansın yüksek hacimli viral reklam kampanyalarını (500+ viral UGC performans videosu) aksatmadan yönetiyor hem de sinema filmleri ve TV çizgi dizilerindeki en ince compositing ve renk katmanlarına sanatsal bir titizlikle odaklanıyorum.'
-                    : 'With extensive hands-on production expertise, I seamlessly manage high-volume viral campaigns for over 35 global and local brands (500+ viral UGC performance edits) while maintaining meticulous artistic craftsmanship for feature films and animated series.'
+                    ? 'Yıllara dayanan pratik prodüksiyon tecrübemle hem 50\'den fazla markanın ve ajansın yüksek hacimli viral reklam kampanyalarını (1000+ viral UGC performans videosu) aksatmadan yönetiyor hem de sinema filmleri ve TV çizgi dizilerindeki en ince compositing ve renk katmanlarına sanatsal bir titizlikle odaklanıyorum.'
+                    : 'With extensive hands-on production expertise, I seamlessly manage high-volume viral campaigns for over 50 global and local brands (1000+ viral UGC performance edits) while maintaining meticulous artistic craftsmanship for feature films and animated series.'
                   }
                 </p>
               </div>

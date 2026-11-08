@@ -29,6 +29,7 @@ export default function VideoModal({ project, onClose, currentLang }: VideoModal
 
   const isVertical = project.aspectRatio === '9:16';
   const isInstagram = project.videoType === 'instagram';
+  const isDirectVideo = project.videoType === 'direct' || Boolean(project.videoUrl && (project.videoUrl.endsWith('.mp4') || project.videoUrl.startsWith('/assets/')));
 
   // Build embed URL based on videoType
   let embedUrl = '';
@@ -108,12 +109,26 @@ export default function VideoModal({ project, onClose, currentLang }: VideoModal
                 : 'aspect-video min-h-[260px] sm:min-h-[400px]'
             }`}
           >
-            {embedUrl ? (
+            {isDirectVideo && project.videoUrl ? (
+              <div className="w-full h-full flex items-center justify-center bg-black p-1 sm:p-2">
+                <video
+                  src={project.videoUrl}
+                  controls
+                  autoPlay
+                  playsInline
+                  poster={project.thumbnailUrl}
+                  className={`w-full ${isVertical ? 'max-w-[380px] max-h-[75vh]' : 'max-h-[75vh]'} object-contain rounded-xl shadow-2xl bg-black`}
+                >
+                  <source src={project.videoUrl} type="video/mp4" />
+                  Tarayıcınız video oynatmayı desteklemiyor.
+                </video>
+              </div>
+            ) : embedUrl ? (
               isInstagram ? (
-                <div className="w-full flex items-center justify-center p-1 sm:p-2">
+                <div className="w-full flex items-center justify-center p-1 sm:p-3 bg-zinc-950">
                   <iframe
                     src={embedUrl}
-                    className="w-full max-w-[360px] h-[520px] sm:h-[560px] border-0 rounded-xl bg-white shadow-2xl"
+                    className="w-full max-w-[380px] sm:max-w-[400px] h-[580px] sm:h-[660px] border-0 rounded-xl bg-black shadow-2xl"
                     allowTransparency={true}
                     scrolling="no"
                     allow="autoplay; fullscreen; picture-in-picture; encrypted-media"

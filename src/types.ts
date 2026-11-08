@@ -1,5 +1,6 @@
 export type ProjectCategory = 
   | 'all'
+  | 'ai-video'
   | 'cgi-vfx'
   | 'post-production'
   | 'social-reels'

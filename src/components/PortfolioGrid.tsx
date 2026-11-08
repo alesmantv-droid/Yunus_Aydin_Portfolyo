@@ -14,6 +14,7 @@ export default function PortfolioGrid({ currentLang, onSelectProject }: Portfoli
 
   const categories = currentLang === 'tr' ? [
     { id: 'all', label: 'Tüm Çalışmalar', count: PROJECTS.length },
+    { id: 'ai-video', label: 'AI & Yapay Zeka', count: PROJECTS.filter(p => p.category === 'ai-video').length },
     { id: 'cgi-vfx', label: 'CGI & 3D Animasyon', count: PROJECTS.filter(p => p.category === 'cgi-vfx').length },
     { id: 'post-production', label: 'Post Prodüksiyon & Kurgu', count: PROJECTS.filter(p => p.category === 'post-production').length },
     { id: 'social-reels', label: 'Sosyal Medya & UGC Reels', count: PROJECTS.filter(p => p.category === 'social-reels').length },
@@ -21,6 +22,7 @@ export default function PortfolioGrid({ currentLang, onSelectProject }: Portfoli
     { id: 'graphic-branding', label: 'Grafik & Ambalaj Tasarımı', count: PROJECTS.filter(p => p.category === 'graphic-branding').length },
   ] : [
     { id: 'all', label: 'All Projects', count: PROJECTS.length },
+    { id: 'ai-video', label: 'AI & Generative Video', count: PROJECTS.filter(p => p.category === 'ai-video').length },
     { id: 'cgi-vfx', label: 'CGI & 3D Animation', count: PROJECTS.filter(p => p.category === 'cgi-vfx').length },
     { id: 'post-production', label: 'Post-Production & Edits', count: PROJECTS.filter(p => p.category === 'post-production').length },
     { id: 'social-reels', label: 'Social & UGC Reels', count: PROJECTS.filter(p => p.category === 'social-reels').length },
@@ -175,7 +177,7 @@ export default function PortfolioGrid({ currentLang, onSelectProject }: Portfoli
         {/* Projects Bento/Masonry Grid: 2 columns on mobile for compact scanning, 2 on md, 3 on lg */}
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {filteredProjects.map((project) => {
-            const hasVideo = !!project.videoId;
+            const hasVideo = !!project.videoId || project.videoType === 'direct' || !!project.videoUrl;
             const isVertical = project.aspectRatio === '9:16';
             const primaryLink = project.videoUrl || project.externalUrl || project.driveUrl;
 

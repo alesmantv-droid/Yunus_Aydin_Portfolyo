@@ -8,8 +8,8 @@ interface HeroProps {
 }
 
 export default function Hero({ currentLang, onPlayFeaturedVideo }: HeroProps) {
-  // Select Enza Home or Sahin Bey as the featured reel
-  const featuredProject = PROJECTS.find(p => p.id === 'sahin-bey-film') || PROJECTS[0];
+  // Select the official Showreel as the featured showcase
+  const featuredProject = PROJECTS.find(p => p.id === 'yunus-aydin-showreel') || PROJECTS[0];
 
   return (
     <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
@@ -80,7 +80,7 @@ export default function Hero({ currentLang, onPlayFeaturedVideo }: HeroProps) {
                 <div className="w-6 h-6 rounded-full bg-amber-400/20 flex items-center justify-center text-amber-400 group-hover:bg-amber-400 group-hover:text-black transition-colors">
                   <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
                 </div>
-                <span>{currentLang === 'tr' ? 'Showreel & Fragmanı İzle' : 'Watch Featured Reel'}</span>
+                <span>{currentLang === 'tr' ? 'Showreeli İzle (1:06)' : 'Watch Showreel (1:06)'}</span>
               </button>
             </div>
 
@@ -113,13 +113,13 @@ export default function Hero({ currentLang, onPlayFeaturedVideo }: HeroProps) {
                 {/* Visual Viewport Header */}
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-zinc-800 text-xs text-zinc-400">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-amber-400 inline-block" />
-                    <span className="text-xs font-semibold text-white font-display">
-                      {currentLang === 'tr' ? 'Seçilmiş Çalışma' : 'Featured Showcase'}
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block animate-pulse" />
+                    <span className="text-xs font-bold text-white font-display tracking-wide uppercase">
+                      {currentLang === 'tr' ? 'Showreel · Seçilmiş Çalışma' : 'Showreel · Featured Work'}
                     </span>
                   </div>
-                  <span className="text-[11px] text-zinc-400">
-                    {featuredProject.client}
+                  <span className="text-[11px] text-amber-400 font-mono font-semibold">
+                    2025 OFFICIAL
                   </span>
                 </div>
 
@@ -140,10 +140,10 @@ export default function Hero({ currentLang, onPlayFeaturedVideo }: HeroProps) {
                   {/* Top Badge inside media */}
                   <div className="relative z-10 flex items-center justify-between">
                     <span className="px-2.5 py-1 text-[11px] font-semibold tracking-wide text-amber-300 bg-black/60 border border-amber-500/30 rounded-md backdrop-blur-md">
-                      {currentLang === 'tr' ? 'ÖNE ÇIKAN PROJE' : 'FEATURED PROJECT'}
+                      {currentLang === 'tr' ? 'OFFICIAL SHOWREEL' : 'OFFICIAL SHOWREEL'}
                     </span>
                     <span className="text-[11px] text-zinc-300 font-mono px-2 py-0.5 rounded bg-black/50 backdrop-blur-sm border border-zinc-800">
-                      TRT / Tabii / Sinema
+                      50+ Marka · 1000+ Video · 8+ Yıl
                     </span>
                   </div>
 
@@ -160,7 +160,7 @@ export default function Hero({ currentLang, onPlayFeaturedVideo }: HeroProps) {
                       {featuredProject.title}
                     </p>
                     <p className="text-[11px] text-amber-300/90 font-medium">
-                      {currentLang === 'tr' ? 'Fragmanı oynatmak için tıklayın' : 'Click to stream trailer'}
+                      {currentLang === 'tr' ? 'Showreeli oynatmak için tıklayın' : 'Click to stream showreel'}
                     </p>
                   </div>
 
@@ -168,9 +168,9 @@ export default function Hero({ currentLang, onPlayFeaturedVideo }: HeroProps) {
                   <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-400 pt-2 border-t border-zinc-800/60">
                     <div className="flex items-center gap-1.5">
                       <Video className="w-3.5 h-3.5 text-amber-400" />
-                      <span>{currentLang === 'tr' ? 'Compositing & Kurgu' : 'Compositing & Edit'}</span>
+                      <span>{currentLang === 'tr' ? 'CGI · 3D · VFX · AI · UGC' : 'CGI · 3D · VFX · AI · UGC'}</span>
                     </div>
-                    <span className="font-mono text-zinc-500">YouTube & Vimeo</span>
+                    <span className="font-mono text-zinc-300">1:06 · 4K / HD</span>
                   </div>
                 </div>
 

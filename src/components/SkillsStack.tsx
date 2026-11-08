@@ -16,7 +16,7 @@ export default function SkillsStack({ currentLang }: SkillsStackProps) {
       icon: Film,
       title: 'Post Prodüksiyon & Video Montaj',
       description: 'Haber bültenlerinden YouTube belgesellerine, sinema filmlerinden dikey Reels/Shorts kurgularına kadar ritmik, hikaye odaklı video kurgusu ve renk düzeltme.',
-      keyPoints: ['35+ global ve ulusal marka ile iş birliği', 'Lumetri Color ile profesyonel renklendirme', 'Dinamik altyazı & ses senkronizasyonu'],
+      keyPoints: ['50+ global ve ulusal marka ile iş birliği', 'Lumetri Color ile profesyonel renklendirme', 'Dinamik altyazı & ses senkronizasyonu'],
     },
     {
       icon: Layers,
@@ -41,7 +41,7 @@ export default function SkillsStack({ currentLang }: SkillsStackProps) {
       icon: Film,
       title: 'Post-Production & Video Editing',
       description: 'Rhythmic, narrative-driven editing from news analysis to YouTube history documentaries, theatrical features, and vertical short-form reels.',
-      keyPoints: ['35+ commercial brands and clients served', 'Professional Lumetri Color workflows', 'Dynamic subtitle & audio track mixing'],
+      keyPoints: ['50+ commercial brands and clients served', 'Professional Lumetri Color workflows', 'Dynamic subtitle & audio track mixing'],
     },
     {
       icon: Layers,
