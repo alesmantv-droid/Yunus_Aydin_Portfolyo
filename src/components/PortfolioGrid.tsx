@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Play, ExternalLink, Search, Sparkles, Filter, Video, Box, PenTool } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
 import { ProjectCategory, ProjectItem } from '../types';
@@ -6,11 +6,23 @@ import { ProjectCategory, ProjectItem } from '../types';
 interface PortfolioGridProps {
   currentLang: 'tr' | 'en';
   onSelectProject: (project: ProjectItem) => void;
+  externalSearch?: { query: string; token: number } | null;
 }
 
-export default function PortfolioGrid({ currentLang, onSelectProject }: PortfolioGridProps) {
+export default function PortfolioGrid({
+  currentLang,
+  onSelectProject,
+  externalSearch,
+}: PortfolioGridProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
   const [searchQuery, setSearchQuery] = useState('');
+
+  useEffect(() => {
+    if (externalSearch && externalSearch.token > 0) {
+      setActiveCategory('all');
+      setSearchQuery(externalSearch.query);
+    }
+  }, [externalSearch]);
 
   const categories = currentLang === 'tr' ? [
     { id: 'all', label: 'Tüm Çalışmalar', count: PROJECTS.length },

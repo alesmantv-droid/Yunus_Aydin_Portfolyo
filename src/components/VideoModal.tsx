@@ -38,7 +38,8 @@ export default function VideoModal({ project, onClose, currentLang }: VideoModal
   } else if (project.videoType === 'youtube' && project.videoId) {
     embedUrl = `https://www.youtube.com/embed/${project.videoId}?autoplay=1&rel=0&modestbranding=1`;
   } else if (project.videoType === 'instagram' && project.videoId) {
-    embedUrl = `https://www.instagram.com/reel/${project.videoId}/embed/`;
+    const igPath = project.videoUrl?.includes('/p/') ? 'p' : 'reel';
+    embedUrl = `https://www.instagram.com/${igPath}/${project.videoId}/embed/`;
   }
 
   const handleShare = () => {

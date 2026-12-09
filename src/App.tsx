@@ -6,6 +6,7 @@
 import { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import BrandMarqueeSection from './components/BrandMarqueeSection';
 import SkillsStack from './components/SkillsStack';
 import PortfolioGrid from './components/PortfolioGrid';
 import ExperienceTimeline from './components/ExperienceTimeline';
@@ -14,6 +15,7 @@ import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import VideoModal from './components/VideoModal';
 import CvModal from './components/CvModal';
+import BrandsModal from './components/BrandsModal';
 import { PROJECTS } from './data/portfolioData';
 import { ProjectItem } from './types';
 
@@ -21,6 +23,9 @@ export default function App() {
   const [currentLang, setCurrentLang] = useState<'tr' | 'en'>('tr');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [isCvModalOpen, setIsCvModalOpen] = useState(false);
+  const [isBrandsModalOpen, setIsBrandsModalOpen] = useState(false);
+  const [highlightedBrandId, setHighlightedBrandId] = useState<string | undefined>(undefined);
+  const [externalSearch, setExternalSearch] = useState<{ query: string; token: number } | null>(null);
 
   const toggleLanguage = () => {
     setCurrentLang((prev) => (prev === 'tr' ? 'en' : 'tr'));
@@ -31,6 +36,23 @@ export default function App() {
     setSelectedProject(proj);
   };
 
+  const handleOpenBrandsModal = (brandId?: string) => {
+    setHighlightedBrandId(brandId);
+    setIsBrandsModalOpen(true);
+  };
+
+  const handleSelectBrandToFilter = (searchKeyword: string) => {
+    setIsBrandsModalOpen(false);
+    setExternalSearch((prev) => ({
+      query: searchKeyword,
+      token: (prev?.token || 0) + 1,
+    }));
+    const el = document.getElementById('projeler');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#09090b] text-[#f4f4f5] flex flex-col font-sans selection:bg-amber-400 selection:text-black">
       {/* Top Navbar */}
@@ -38,6 +60,7 @@ export default function App() {
         currentLang={currentLang}
         onToggleLang={toggleLanguage}
         onOpenCvModal={() => setIsCvModalOpen(true)}
+        onOpenBrandsModal={() => handleOpenBrandsModal()}
       />
 
       {/* Main Content Sections */}
@@ -49,6 +72,12 @@ export default function App() {
           onOpenCvModal={() => setIsCvModalOpen(true)}
         />
 
+        {/* Reference Brands Marquee Strip */}
+        <BrandMarqueeSection
+          currentLang={currentLang}
+          onOpenBrandsModal={handleOpenBrandsModal}
+        />
+
         {/* Software & Capabilities Stack */}
         <SkillsStack currentLang={currentLang} />
 
@@ -56,6 +85,7 @@ export default function App() {
         <PortfolioGrid
           currentLang={currentLang}
           onSelectProject={(project) => setSelectedProject(project)}
+          externalSearch={externalSearch}
         />
 
         {/* Career & Work Experience Timeline */}
@@ -86,6 +116,15 @@ export default function App() {
         isOpen={isCvModalOpen}
         onClose={() => setIsCvModalOpen(false)}
         currentLang={currentLang}
+      />
+
+      {/* All Reference Brands Modal */}
+      <BrandsModal
+        isOpen={isBrandsModalOpen}
+        onClose={() => setIsBrandsModalOpen(false)}
+        currentLang={currentLang}
+        highlightedBrandId={highlightedBrandId}
+        onSelectBrandToFilter={handleSelectBrandToFilter}
       />
     </div>
   );

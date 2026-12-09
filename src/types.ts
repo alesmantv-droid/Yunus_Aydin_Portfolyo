@@ -82,3 +82,21 @@ export interface SoftwareSkill {
   descriptionTr: string;
   descriptionEn: string;
 }
+
+export interface ReferenceBrand {
+  id: string;
+  name: string;
+  sectorTr: string;
+  sectorEn: string;
+  group: 'media' | 'ai-cgi' | 'retail' | 'corporate';
+  workSummaryTr: string;
+  workSummaryEn: string;
+  searchKeyword: string;
+  accentColor: string;
+  featured?: boolean;
+  logoUrl?: string;
+  logoBg?: 'dark' | 'light';
+  logoBgColor?: string;
+  logoWide?: boolean;
+  logoFit?: 'cover' | 'contain';
+}
